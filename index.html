@@ -1,0 +1,412 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kolo • Healthcare Portfolio</title>
+  <meta name="description" content="Personal portfolio site for Kolo — RCHP & Community Health Extension Worker (CHEW)." />
+  <style>
+    :root {
+      --bg: #0b1220;
+      --bg-soft: #0f172a;
+      --card: #111827;
+      --text: #e5e7eb;
+      --muted: #94a3b8;
+      --brand: #4f46e5;
+      --accent: #22d3ee;
+      --ring: rgba(79,70,229,0.35);
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --shadow: 0 10px 30px rgba(2,8,23,0.55);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--text);
+      background: radial-gradient(1200px 800px at 10% -10%, rgba(79,70,229,.25), transparent 60%),
+                  radial-gradient(800px 600px at 110% 10%, rgba(34,211,238,.18), transparent 50%),
+                  var(--bg);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, 92vw); margin: 32px auto 64px; }/* Header Card */
+.hero { display: grid; grid-template-columns: 160px 1fr; gap: 28px; padding: 28px; background: linear-gradient(180deg, rgba(17,24,39,0.75), rgba(17,24,39,0.95)); border: 1px solid rgba(148,163,184,0.16); border-radius: var(--radius); box-shadow: var(--shadow); position: relative; overflow: hidden; }
+.hero::after { content: ""; position: absolute; inset: -2px; border-radius: inherit; padding: 2px; background: linear-gradient(135deg, rgba(79,70,229,.5), rgba(34,211,238,.5), rgba(16,185,129,.5)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
+
+/* Avatar + Halo */
+.avatar-wrap { position: relative; width: 160px; height: 160px; display: grid; place-items: center; }
+.halo { position: absolute; inset: 0; filter: blur(0.3px); }
+.breath { animation: breathe 5.5s ease-in-out infinite; transform-origin: 50% 50%; }
+@keyframes breathe {
+  0%, 100% { transform: scale(0.96); opacity: 0.8; }
+  50% { transform: scale(1.06); opacity: 1; }
+}
+.avatar { width: 132px; height: 132px; background: conic-gradient(from 180deg, #0ea5e9, #22d3ee, #4f46e5, #10b981, #0ea5e9); border-radius: 50%; padding: 3px; display: grid; place-items: center; box-shadow: 0 10px 30px rgba(34,211,238,.25), inset 0 0 18px rgba(255,255,255,.08); }
+.avatar-inner { width: 100%; height: 100%; border-radius: 50%; background: radial-gradient(120px 120px at 35% 30%, #1f2937, #0f172a 60%); display: grid; place-items: center; position: relative; }
+.avatar-inner svg { width: 58%; height: 58%; }
+
+.title { margin: 4px 0 6px; font-size: clamp(22px, 2vw + 14px, 36px); font-weight: 800; letter-spacing: 0.2px; }
+.subtitle { color: var(--muted); margin-bottom: 18px; }
+
+.tags { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 18px; }
+.tag { padding: 6px 10px; font-size: 13px; color: #dbeafe; background: rgba(59,130,246,0.12); border: 1px solid rgba(59,130,246,0.25); border-radius: 999px; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 12px 16px; background: #0b1020; border: 1px solid rgba(148,163,184,0.2); border-radius: 14px; color: var(--text); cursor: pointer; transition: transform .06s ease, border-color .2s ease, background .2s ease; box-shadow: 0 4px 16px rgba(2,8,23,0.35); }
+.btn:hover { transform: translateY(-1px); border-color: rgba(79,70,229,.5); background: linear-gradient(180deg, rgba(11,16,32,1), rgba(11,16,32,.7)); }
+.btn.primary { background: linear-gradient(135deg, rgba(79,70,229,.9), rgba(34,211,238,.9)); border-color: transparent; color: #0b1220; font-weight: 700; }
+
+/* Grid Sections */
+.grid { display: grid; grid-template-columns: 1.25fr .85fr; gap: 22px; margin-top: 22px; }
+.card { background: linear-gradient(180deg, rgba(17,24,39,0.75), rgba(17,24,39,0.95)); border: 1px solid rgba(148,163,184,0.16); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); }
+.card h2 { margin: 0 0 10px; font-size: 18px; letter-spacing: 0.2px; }
+.card p, .card li { color: #e5e7eb; }
+.kvs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 8px; }
+.kv { background: #0c1326; border: 1px solid rgba(148,163,184,0.14); border-radius: 12px; padding: 12px; }
+.kv b { display: block; font-size: 11px; letter-spacing: .4px; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+
+.list { display: grid; gap: 16px; margin: 10px 0 0; }
+.item { display: grid; gap: 6px; padding: 14px; border: 1px solid rgba(148,163,184,0.14); background: #0c1326; border-radius: 14px; }
+.item .meta { color: var(--muted); font-size: 13px; }
+.pill { display: inline-block; padding: 2px 8px; font-size: 12px; border-radius: 999px; background: rgba(34,197,94,.12); border: 1px solid rgba(34,197,94,.3); color: #bbf7d0; }
+
+.footer { text-align: center; color: var(--muted); margin-top: 28px; font-size: 13px; }
+
+/* Responsive */
+@media (max-width: 880px) {
+  .hero { grid-template-columns: 1fr; text-align: center; }
+  .avatar-wrap { margin-inline: auto; }
+  .grid { grid-template-columns: 1fr; }
+  .kvs { grid-template-columns: 1fr; }
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero" aria-labelledby="name">
+      <div class="avatar-wrap" aria-hidden="true">
+        <!-- Breathing Halo (SVG) -->
+        <svg class="halo breath" viewBox="0 0 160 160" width="160" height="160" role="img" aria-label="animated halo">
+          <defs>
+            <radialGradient id="g" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#22d3ee" stop-opacity=".9"/>
+              <stop offset="60%" stop-color="#4f46e5" stop-opacity=".55"/>
+              <stop offset="100%" stop-color="#000814" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <circle cx="80" cy="80" r="68" fill="url(#g)"/>
+        </svg>
+        <!-- Avatar (SVG) -->
+        <div class="avatar" aria-hidden="true">
+          <div class="avatar-inner">
+            <svg viewBox="0 0 64 64" role="img" aria-label="Avatar">
+              <!-- Simple healthcare cross + initials K -->
+              <defs>
+                <linearGradient id="face" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#1e293b"/>
+                  <stop offset="100%" stop-color="#0f172a"/>
+                </linearGradient>
+              </defs>
+              <circle cx="32" cy="32" r="28" fill="url(#face)" stroke="#22d3ee" stroke-opacity=".25"/>
+              <g fill="none" stroke="#22d3ee" stroke-width="3" stroke-linecap="round">
+                <path d="M32 18v12M26 24h12"/>
+              </g>
+              <path d="M22 44L34 32l-8 0 0-4 14 0 0 4-12 12z" fill="#a5b4fc" opacity=".9"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h1 id="name" class="title">Kolo</h1>
+        <p class="subtitle">RCHP • Community Health Extension Worker (CHEW)</p>
+        <div class="tags" aria-label="Highlights">
+          <span class="tag">Maternal & Child Health</span>
+          <span class="tag">Community Outreach</span>
+          <span class="tag">Health Education</span>
+          <span class="tag">Vaccination Drives</span>
+        </div>
+        <div class="actions" role="group" aria-label="Primary actions">
+          <button class="btn primary" id="emailBtn" type="button" title="Send an email">📧 Email</button>
+          <a class="btn" id="waBtn" title="Chat on WhatsApp" href="https://wa.me/2349022462850?text=Hello%20Kolo%2C%20I%27d%20love%20to%20connect!" target="_blank" rel="noreferrer noopener">💬 WhatsApp</a>
+          <button class="btn" id="copyBtn" type="button" title="Copy WhatsApp number">📋 Copy Number</button>
+        </div>
+      </div>
+    </header><main class="grid" aria-live="polite">
+  <section class="card" aria-labelledby="about">
+    <h2 id="about">Profile & Bio</h2>
+    <p><strong>Short Bio:</strong> Compassionate Community Health Extension Worker dedicated to improving primary healthcare access in underserved communities. Skilled in maternal and child health, immunization programs, and community health education. Known for empathy, reliability, and evidence‑based practice.</p>
+    <p><strong>Career Goals:</strong> Lead impactful outreach initiatives that reduce preventable diseases and improve maternal outcomes, while pursuing advanced training in Reproductive & Child Health Practice (RCHP).</p>
+
+    <div class="kvs" role="list">
+      <div class="kv"><b>Current School/College</b> Alma'arif College Of Nursing Midwefery And Health Sciences</div>
+      <div class="kv"><b>Course</b> Community Health Extension Workers (CHEW)</div>
+      <div class="kv"><b>Expected Graduation</b> 30/08/2025</div>
+      <div class="kv"><b>Professional Title</b> RCHP</div>
+    </div>
+  </section>
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kolo • Healthcare Portfolio</title>
+  <meta name="description" content="Personal portfolio site for Kolo — RCHP & Community Health Extension Worker (CHEW)." />
+  <style>
+    :root {
+      --bg: #0b1220;
+      --bg-soft: #0f172a;
+      --card: #111827;
+      --text: #e5e7eb;
+      --muted: #94a3b8;
+      --brand: #4f46e5;
+      --accent: #22d3ee;
+      --ring: rgba(79,70,229,0.35);
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --shadow: 0 10px 30px rgba(2,8,23,0.55);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--text);
+      background: radial-gradient(1200px 800px at 10% -10%, rgba(79,70,229,.25), transparent 60%),
+                  radial-gradient(800px 600px at 110% 10%, rgba(34,211,238,.18), transparent 50%),
+                  var(--bg);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, 92vw); margin: 32px auto 64px; }/* Header Card */
+.hero { display: grid; grid-template-columns: 160px 1fr; gap: 28px; padding: 28px; background: linear-gradient(180deg, rgba(17,24,39,0.75), rgba(17,24,39,0.95)); border: 1px solid rgba(148,163,184,0.16); border-radius: var(--radius); box-shadow: var(--shadow); position: relative; overflow: hidden; }
+.hero::after { content: ""; position: absolute; inset: -2px; border-radius: inherit; padding: 2px; background: linear-gradient(135deg, rgba(79,70,229,.5), rgba(34,211,238,.5), rgba(16,185,129,.5)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
+
+/* Avatar + Halo */
+.avatar-wrap { position: relative; width: 160px; height: 160px; display: grid; place-items: center; }
+.halo { position: absolute; inset: 0; filter: blur(0.3px); }
+.breath { animation: breathe 5.5s ease-in-out infinite; transform-origin: 50% 50%; }
+@keyframes breathe {
+  0%, 100% { transform: scale(0.96); opacity: 0.8; }
+  50% { transform: scale(1.06); opacity: 1; }
+}
+.avatar { width: 132px; height: 132px; background: conic-gradient(from 180deg, #0ea5e9, #22d3ee, #4f46e5, #10b981, #0ea5e9); border-radius: 50%; padding: 3px; display: grid; place-items: center; box-shadow: 0 10px 30px rgba(34,211,238,.25), inset 0 0 18px rgba(255,255,255,.08); }
+.avatar-inner { width: 100%; height: 100%; border-radius: 50%; background: radial-gradient(120px 120px at 35% 30%, #1f2937, #0f172a 60%); display: grid; place-items: center; position: relative; }
+.avatar-inner svg { width: 58%; height: 58%; }
+
+.title { margin: 4px 0 6px; font-size: clamp(22px, 2vw + 14px, 36px); font-weight: 800; letter-spacing: 0.2px; }
+.subtitle { color: var(--muted); margin-bottom: 18px; }
+
+.tags { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 18px; }
+.tag { padding: 6px 10px; font-size: 13px; color: #dbeafe; background: rgba(59,130,246,0.12); border: 1px solid rgba(59,130,246,0.25); border-radius: 999px; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 12px 16px; background: #0b1020; border: 1px solid rgba(148,163,184,0.2); border-radius: 14px; color: var(--text); cursor: pointer; transition: transform .06s ease, border-color .2s ease, background .2s ease; box-shadow: 0 4px 16px rgba(2,8,23,0.35); }
+.btn:hover { transform: translateY(-1px); border-color: rgba(79,70,229,.5); background: linear-gradient(180deg, rgba(11,16,32,1), rgba(11,16,32,.7)); }
+.btn.primary { background: linear-gradient(135deg, rgba(79,70,229,.9), rgba(34,211,238,.9)); border-color: transparent; color: #0b1220; font-weight: 700; }
+
+/* Grid Sections */
+.grid { display: grid; grid-template-columns: 1.25fr .85fr; gap: 22px; margin-top: 22px; }
+.card { background: linear-gradient(180deg, rgba(17,24,39,0.75), rgba(17,24,39,0.95)); border: 1px solid rgba(148,163,184,0.16); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); }
+.card h2 { margin: 0 0 10px; font-size: 18px; letter-spacing: 0.2px; }
+.card p, .card li { color: #e5e7eb; }
+.kvs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 8px; }
+.kv { background: #0c1326; border: 1px solid rgba(148,163,184,0.14); border-radius: 12px; padding: 12px; }
+.kv b { display: block; font-size: 11px; letter-spacing: .4px; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+
+.list { display: grid; gap: 16px; margin: 10px 0 0; }
+.item { display: grid; gap: 6px; padding: 14px; border: 1px solid rgba(148,163,184,0.14); background: #0c1326; border-radius: 14px; }
+.item .meta { color: var(--muted); font-size: 13px; }
+.pill { display: inline-block; padding: 2px 8px; font-size: 12px; border-radius: 999px; background: rgba(34,197,94,.12); border: 1px solid rgba(34,197,94,.3); color: #bbf7d0; }
+
+.footer { text-align: center; color: var(--muted); margin-top: 28px; font-size: 13px; }
+
+/* Responsive */
+@media (max-width: 880px) {
+  .hero { grid-template-columns: 1fr; text-align: center; }
+  .avatar-wrap { margin-inline: auto; }
+  .grid { grid-template-columns: 1fr; }
+  .kvs { grid-template-columns: 1fr; }
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero" aria-labelledby="name">
+      <div class="avatar-wrap" aria-hidden="true">
+        <!-- Breathing Halo (SVG) -->
+        <svg class="halo breath" viewBox="0 0 160 160" width="160" height="160" role="img" aria-label="animated halo">
+          <defs>
+            <radialGradient id="g" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#22d3ee" stop-opacity=".9"/>
+              <stop offset="60%" stop-color="#4f46e5" stop-opacity=".55"/>
+              <stop offset="100%" stop-color="#000814" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <circle cx="80" cy="80" r="68" fill="url(#g)"/>
+        </svg>
+        <!-- Avatar (SVG) -->
+        <div class="avatar" aria-hidden="true">
+          <div class="avatar-inner">
+            <svg viewBox="0 0 64 64" role="img" aria-label="Avatar">
+              <!-- Simple healthcare cross + initials K -->
+              <defs>
+                <linearGradient id="face" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#1e293b"/>
+                  <stop offset="100%" stop-color="#0f172a"/>
+                </linearGradient>
+              </defs>
+              <circle cx="32" cy="32" r="28" fill="url(#face)" stroke="#22d3ee" stroke-opacity=".25"/>
+              <g fill="none" stroke="#22d3ee" stroke-width="3" stroke-linecap="round">
+                <path d="M32 18v12M26 24h12"/>
+              </g>
+              <path d="M22 44L34 32l-8 0 0-4 14 0 0 4-12 12z" fill="#a5b4fc" opacity=".9"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h1 id="name" class="title">Kolo</h1>
+        <p class="subtitle">RCHP • Community Health Extension Worker (CHEW)</p>
+        <div class="tags" aria-label="Highlights">
+          <span class="tag">Maternal & Child Health</span>
+          <span class="tag">Community Outreach</span>
+          <span class="tag">Health Education</span>
+          <span class="tag">Vaccination Drives</span>
+        </div>
+        <div class="actions" role="group" aria-label="Primary actions">
+          <button class="btn primary" id="emailBtn" type="button" title="Send an email">📧 Email</button>
+          <a class="btn" id="waBtn" title="Chat on WhatsApp" href="https://wa.me/2349022462850?text=Hello%20Kolo%2C%20I%27d%20love%20to%20connect!" target="_blank" rel="noreferrer noopener">💬 WhatsApp</a>
+          <button class="btn" id="copyBtn" type="button" title="Copy WhatsApp number">📋 Copy Number</button>
+        </div>
+      </div>
+    </header><main class="grid" aria-live="polite">
+  <section class="card" aria-labelledby="about">
+    <h2 id="about">Profile & Bio</h2>
+    <p><strong>Short Bio:</strong> Compassionate Community Health Extension Worker dedicated to improving primary healthcare access in underserved communities. Skilled in maternal and child health, immunization programs, and community health education. Known for empathy, reliability, and evidence‑based practice.</p>
+    <p><strong>Career Goals:</strong> Lead impactful outreach initiatives that reduce preventable diseases and improve maternal outcomes, while pursuing advanced training in Reproductive & Child Health Practice (RCHP).</p>
+
+    <div class="kvs" role="list">
+      <div class="kv"><b>Current School/College</b> Alma'arif College Of Nursing Midwefery And Health Sciences</div>
+      <div class="kv"><b>Course</b> Community Health Extension Workers (CHEW)</div>
+      <div class="kv"><b>Expected Graduation</b> 30/08/2025</div>
+      <div class="kv"><b>Professional Title</b> RCHP</div>
+    </div>
+  </section>
+
+  <aside class="card" aria-labelledby="contact">
+    <h2 id="contact">Contact</h2>
+    <div class="list">
+      <div class="item">
+        <div><strong>Email</strong></div>
+        <div class="meta">Tap the button to compose</div>
+        <div><button class="btn" id="emailBtn2" type="button">📧 Email Kolo</button></div>
+      </div>
+      <div class="item">
+        <div><strong>WhatsApp</strong></div>
+        <div class="meta">+234 902 246 2850</div>
+        <div><a class="btn" href="https://wa.me/2349022462850?text=Hello%20Kolo%2C%20I%27d%20love%20to%20connect!" target="_blank" rel="noreferrer noopener">💬 Open WhatsApp</a></div>
+      </div>
+    </div>
+  </aside>
+
+  <section class="card" aria-labelledby="achievements">
+    <h2 id="achievements">Academic Achievements</h2>
+    <ul class="list">
+      <li class="item">
+        <div><strong>Certificate of Merit – Immunization & Cold Chain Management</strong></div>
+        <div class="meta">Alma'arif College • 2024 • <span class="pill">Distinction</span></div>
+      </li>
+      <li class="item">
+        <div><strong>Diploma – Community Health Procedures & Protocols</strong></div>
+        <div class="meta">NMCN‑aligned module • 2023</div>
+      </li>
+      <li class="item">
+        <div><strong>Best in Community Engagement</strong></div>
+        <div class="meta">College Honors • 2023</div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="portfolio">
+    <h2 id="portfolio">Portfolio</h2>
+    <div class="list">
+      <div class="item">
+        <div><strong>Research Project:</strong> "Determinants of Routine Immunization Uptake in Semi‑Urban Clinics"</div>
+        <div class="meta">Summary: Surveyed 250 caregivers, identifying health education access and clinic wait times as key predictors of vaccine completion. Proposed a three‑point outreach model that improved attendance by 18% in a pilot ward. <br/>Date: Apr–Jun 2024</div>
+      </div>
+      <div class="item">
+        <div><strong>Volunteer Work:</strong> Community Health Educator, "Healthy Mothers, Healthy Babies" Drive</div>
+        <div class="meta">Organization: Ward B Primary Health Centre • Role: Led antenatal classes and postnatal follow‑ups • Date: 2023–2024</div>
+      </div>
+      <div class="item">
+        <div><strong>Certifications:</strong> Basic Life Support (BLS), First Aid, Infection Prevention & Control (IPC)</div>
+        <div class="meta">Issued 2023–2024 • Valid through 2026</div>
+      </div>
+      <div class="item">
+        <div><strong>Practical Experience:</strong> Clinical Rotations</div>
+        <div class="meta">Maternal & Child Health (ANC/PNC), Immunization clinic, School Health Services, Community Outreach</div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="card" aria-labelledby="highlights">
+    <h2 id="highlights">Key Skills</h2>
+    <ul class="list">
+      <li class="item">Health Education & Counselling</li>
+      <li class="item">Antenatal / Postnatal Care</li>
+      <li class="item">Routine Immunization</li>
+      <li class="item">Community Survey & Data Capture</li>
+      <li class="item">Cold Chain Monitoring</li>
+      <li class="item">Basic Life Support (BLS)</li>
+    </ul>
+  </aside>
+</main>
+
+<p class="footer">© <span id="y"></span> Kolo • Portfolio • Built as a single‑file site (inline CSS & JS) • Made with care</p>
+
+  </div>  <script>
+    // Live year
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    // Email button behavior — opens a new email with a friendly prefill.
+    // Using a placeholder email as requested to keep this fully standalone; replace if needed.
+    const emailAddress = 'kolo.rchp@example.com';
+    const subject = encodeURIComponent('Hello Kolo — Inquiry about your portfolio');
+    const body = encodeURIComponent("Hello Kolo,%0D%0A%0D%0AI came across your portfolio and would love to connect.%0D%0A%0D%0AThanks!");
+    const mailto = `mailto:${emailAddress}?subject=${subject}&body=${body}`;
+
+    const emailBtn = document.getElementById('emailBtn');
+    const emailBtn2 = document.getElementById('emailBtn2');
+    [emailBtn, emailBtn2].forEach(btn => btn && btn.addEventListener('click', () => window.location.href = mailto));
+
+    // Copy WhatsApp number to clipboard
+    const copyBtn = document.getElementById('copyBtn');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText('+2349022462850');
+          copyBtn.textContent = '✅ Copied!';
+          setTimeout(() => copyBtn.textContent = '📋 Copy Number', 1400);
+        } catch (e) {
+          alert('Number: +234 902 246 2850');
+        }
+      });
+    }
+
+    // Respect reduced motion
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const halo = document.querySelector('.halo');
+    function toggleMotion() {
+      if (!halo) return;
+      halo.style.animation = mq.matches ? 'none' : '';
+    }
+    mq.addEventListener('change', toggleMotion);
+    toggleMotion();
+  </script></body>
+</html>
